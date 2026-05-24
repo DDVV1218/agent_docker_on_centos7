@@ -1,0 +1,62 @@
+services:
+  devbox:
+    container_name: ${CONTAINER_NAME:-agent-docker}
+    image: ${IMAGE_NAME:-agent-docker:ubuntu22-node22}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_DIR: ${PROJECT_DIR:-/home/devbox/project}
+        HOST_HOME: ${HOST_HOME:-/home/devbox}
+        USERNAME: ${DEVBOX_USER:-devbox}
+        USER_HOME: ${DEVBOX_HOME:-/home/devbox}
+        USER_UID: ${HOST_UID:-1000}
+        USER_GID: ${HOST_GID:-1000}
+        NODE_VERSION: ${NODE_VERSION:-22.19.0}
+        UV_VERSION: ${UV_VERSION:-0.11.16}
+        INSTALL_OPENAI_CODEX: ${INSTALL_OPENAI_CODEX:-1}
+        INSTALL_PI_CODING_AGENT: ${INSTALL_PI_CODING_AGENT:-1}
+        PI_CODING_AGENT_VERSION: ${PI_CODING_AGENT_VERSION:-0.74.2}
+    init: true
+    network_mode: host
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    working_dir: ${PROJECT_DIR:-/home/devbox/project}
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      HOST_UID: ${HOST_UID:-1000}
+      HOST_GID: ${HOST_GID:-1000}
+      HOST_HOME: ${HOST_HOME:-/home/devbox}
+      PROJECT_DIR: ${PROJECT_DIR:-/home/devbox/project}
+      DATA_DIR: ${DATA_DIR:-/data/devbox}
+      DEVBOX_USER: ${DEVBOX_USER:-devbox}
+      DEVBOX_HOME: ${DEVBOX_HOME:-/home/devbox}
+      HTTP_PROXY: ${HTTP_PROXY:-}
+      HTTPS_PROXY: ${HTTPS_PROXY:-}
+      NO_PROXY: ${NO_PROXY:-}
+      ALL_PROXY: ${ALL_PROXY:-}
+      UV_CACHE_DIR: ${DEVBOX_HOME:-/home/devbox}/.cache/uv
+      HISTFILE: /commandhistory/.bash_history
+    volumes:
+      - ${PROJECT_DIR:-/home/devbox/project}:${PROJECT_DIR:-/home/devbox/project}
+      - ${DATA_DIR:-/data/devbox}:${DATA_DIR:-/data/devbox}
+      - bash-history:/commandhistory
+      - uv-cache:${DEVBOX_HOME:-/home/devbox}/.cache/uv
+      - uv-tools:${DEVBOX_HOME:-/home/devbox}/.local/share/uv
+      - npm-cache:${DEVBOX_HOME:-/home/devbox}/.npm
+      - pnpm-store:${DEVBOX_HOME:-/home/devbox}/.local/share/pnpm
+      - cargo-cache:${DEVBOX_HOME:-/home/devbox}/.cargo
+      - rustup-cache:${DEVBOX_HOME:-/home/devbox}/.rustup
+    command: ["/bin/bash", "-lc", "trap : TERM INT; sleep infinity & wait"]
+
+volumes:
+  bash-history:
+  uv-cache:
+  uv-tools:
+  npm-cache:
+  pnpm-store:
+  cargo-cache:
+  rustup-cache:
