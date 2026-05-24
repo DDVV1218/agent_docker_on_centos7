@@ -138,7 +138,7 @@ RUN chmod +x /usr/local/bin/devbox-entrypoint /etc/profile.d/devbox-shell.sh
 RUN printf '\nsource /etc/profile.d/devbox-shell.sh\n' >> "${USER_HOME}/.bashrc" \
     && chown "${USER_UID}:${USER_GID}" "${USER_HOME}/.bashrc"
 
-WORKDIR /home/devbox/project
+WORKDIR ${PROJECT_DIR}
 
 ENTRYPOINT ["/usr/local/bin/devbox-entrypoint"]
 CMD ["/bin/bash", "-lc", "trap : TERM INT; sleep infinity & wait"]
