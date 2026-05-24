@@ -4,6 +4,11 @@ This repository provides a long-running Docker-based development environment for
 
 The goal is straightforward: keep the host machine unchanged, and do the real development work inside a modern Linux userland that can be reused across servers.
 
+Other documents:
+
+- [Contributing](CONTRIBUTING.md)
+- [License](LICENSE)
+
 ## What problem it solves
 
 A lot of real servers are not good development hosts.
